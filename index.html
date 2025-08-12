@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FantasiaLand World - Movie-Themed Entertainment City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary: #6d28d9;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .heading-font {
+            font-family: 'Bebas Neue', cursive;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            min-height: 600px;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 
+                         0 0 20px rgba(59, 130, 246, 0.6);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 15px rgba(109, 40, 217, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-box:hover {
+            box-shadow: 0 0 25px rgba(109, 40, 217, 1);
+            transform: translateY(-5px);
+        }
+        
+        .game-card {
+            perspective: 1000px;
+        }
+        
+        .game-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .game-card:hover .game-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .game-card-front, .game-card-back {
+            backface-visibility: hidden;
+        }
+        
+        .game-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+        
+        .featured {
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background-color: var(--accent);
+            color: black;
+            padding: 2px 30px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+        
+        input, select, textarea {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-glow {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-3xl font-bold heading-font text-purple-400">
+                    <span class="text-yellow-400">Cine</span>Verse
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-white hover:text-yellow-400">Home</a>
+                    <a href="#games" class="nav-link text-white hover:text-yellow-400">Games & Activities</a>
+                    <a href="#pricing" class="nav-link text-white hover:text-yellow-400">Pricing</a>
+                    <a href="#events" class="nav-link text-white hover:text-yellow-400">Events</a>
+                    <a href="#contact" class="nav-link text-white hover:text-yellow-400">Contact</a>
+                </div>
+                
+                <button class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero flex items-center justify-center relative pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-6xl md:text-8xl font-bold heading-font mb-6 glow-text">
+                Welcome to <span class="text-yellow-400">FantasiaLand</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Step into a world where movies come to life! Experience thrilling adventures, immersive games, 
+                and unforgettable memories for the whole family.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="btn-glow text-white font-bold py-3 px-8 rounded-full text-lg">
+                    Book Your Adventure
+                </button>
+                <button class="bg-transparent border-2 border-yellow-400 text-yellow-400 font-bold py-3 px-8 rounded-full text-lg hover:bg-yellow-400 hover:bg-opacity-20 transition">
+                    Explore Activities
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 pulse">
+            <i class="fas fa-chevron-down text-2xl text-white"></i>
+        </div>
+    </section>
+    
+    <!-- Games Section -->
+    <section id="games" class="py-20 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold heading-font text-center mb-4">
+                Immersive <span class="text-yellow-400">Experiences</span>
+            </h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-12">
+                Choose from our exciting selection of movie-themed adventures that will transport you into your favorite films.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Game Card 1 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1547354143-9e4412eda325?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Hunter Exam</h3>
+                                    <p class="text-gray-200 mb-4">Prove your worth in this intense survival challenge inspired by the legendary Hunter Association.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Hunter Exam</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Team-based challenges</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Physical and mental tests</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 2-hour immersive experience</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Ages 12+</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card 2 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2048&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Loup Garou</h3>
+                                    <p class="text-gray-200 mb-4">A live-action werewolf game of deception and strategy in our medieval village setting.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Loup Garou</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 8-16 players</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 45-60 minute sessions</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Costumes provided</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Ages 10+</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card 3 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1608889825103-eb5a6f5adf51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Squid Game</h3>
+                                    <p class="text-gray-200 mb-4">Experience the thrill of the games without the deadly consequences in our family-friendly version.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Squid Game</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 6 classic games</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Team or individual play</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 90-minute experience</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Ages 8+ (PG version)</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card 4 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1931&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Expo!</h3>
+                                    <p class="text-gray-200 mb-4">A futuristic scavenger hunt through our sci-fi district with AR-enhanced challenges.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Expo!</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Augmented Reality tech</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 2-6 player teams</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 60-90 minute adventure</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> All ages</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card 5 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1542281286-9e0a16bb7366?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Treasure Hunt</h3>
+                                    <p class="text-gray-200 mb-4">Follow clues through our pirate cove to uncover hidden treasures and solve ancient mysteries.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Treasure Hunt</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Interactive puzzles</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Themed environments</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 45-60 minute adventure</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Family-friendly</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card 6 -->
+                <div class="game-card h-96 rounded-xl overflow-hidden glow-box">
+                    <div class="game-card-inner relative w-full h-full">
+                        <div class="game-card-front absolute w-full h-full">
+                            <div class="bg-[url('https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2094&q=80')] bg-cover bg-center h-full relative">
+                                <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                                    <h3 class="text-2xl font-bold mb-2">Magic Academy</h3>
+                                    <p class="text-gray-200 mb-4">Learn spells, brew potions, and duel with wands in our interactive wizardry experience.</p>
+                                    <button class="bg-yellow-400 text-black font-bold py-2 px-6 rounded-full self-start hover:bg-yellow-300 transition">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-card-back absolute w-full h-full bg-gray-800 p-6 flex flex-col justify-center items-center">
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Magic Academy</h3>
+                            <ul class="mb-6 space-y-2 text-gray-300">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Wand selection ceremony</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Potion-making workshop</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> 2-hour immersive class</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-2"></i> Ages 6+</li>
+                            </ul>
+                            <button class="btn-glow text-white font-bold py-2 px-8 rounded-full">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold heading-font text-center mb-4">
+                Choose Your <span class="text-yellow-400">Adventure</span>
+            </h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-12">
+                Flexible pricing options for every type of explorer. Save with our bundles!
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="pricing-card bg-gray-700 rounded-xl p-8 glow-box">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Single Experience</h3>
+                        <p class="text-gray-300">Perfect for first-time visitors</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-5xl font-bold">$29</span>
+                        <span class="text-gray-400">/person</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> One game/activity</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Basic access to common areas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Digital souvenir photo</li>
+                        <li class="flex items-center text-gray-500"><i class="fas fa-times text-red-400 mr-3"></i> No priority access</li>
+                        <li class="flex items-center text-gray-500"><i class="fas fa-times text-red-400 mr-3"></i> No discounts on food</li>
+                    </ul>
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Popular Plan -->
+                <div class="pricing-card bg-gray-700 rounded-xl p-8 glow-box featured">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Adventure Pass</h3>
+                        <p class="text-gray-300">Best value for enthusiasts</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-5xl font-bold">$59</span>
+                        <span class="text-gray-400">/person</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Three games/activities</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Full access to all areas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Digital souvenir album</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Priority access to popular games</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> 15% food & merch discount</li>
+                    </ul>
+                    <button class="w-full btn-glow text-white font-bold py-3 rounded-lg">
+                        Popular Choice
+                    </button>
+                </div>
+                
+                <!-- VIP Plan -->
+                <div class="pricing-card bg-gray-700 rounded-xl p-8 glow-box">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">VIP Experience</h3>
+                        <p class="text-gray-300">The ultimate movie adventure</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-5xl font-bold">$99</span>
+                        <span class="text-gray-400">/person</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Unlimited games/activities</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> VIP lounge access</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Professional photo package</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> Skip all lines</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i> 25% food & merch discount</li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">
+                        Go VIP
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-300 mb-4">Group discounts available for parties of 8+</p>
+                <button class="border-2 border-yellow-400 text-yellow-400 font-bold py-2 px-6 rounded-full hover:bg-yellow-400 hover:bg-opacity-20 transition">
+                    Contact for Group Rates
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Calendar -->
+    <section id="events" class="py-20 bg-gradient-to-b from-gray-800 to-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold heading-font text-center mb-4">
+                Upcoming <span class="text-yellow-400">Events</span>
+            </h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-12">
+                Special themed weeks, celebrity appearances, and exclusive experiences
+            </p>
+            
+            <div class="max-w-4xl mx-auto bg-gray-800 rounded-xl overflow-hidden glow-box">
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- Current Month -->
+                    <div class="p-6 border-b md:border-b-0 md:border-r border-gray-700">
+                        <h3 class="text-xl font-bold mb-4 text-yellow-400">July 2023</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-purple-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">15</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Anime Weekend</h4>
+                                    <p class="text-sm text-gray-400">Cosplay contest & special Hunter Exam challenges</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">22</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Wizarding World Day</h4>
+                                    <p class="text-sm text-gray-400">Extended Magic Academy hours & potion master class</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Next Month -->
+                    <div class="p-6 border-b md:border-b-0 md:border-r border-gray-700">
+                        <h3 class="text-xl font-bold mb-4 text-yellow-400">August 2023</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">5</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Sci-Fi Expo</h4>
+                                    <p class="text-sm text-gray-400">New AR challenges & futuristic costume parade</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-red-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">12-14</div>
+                                    <div class="text-xs">FRI-SUN</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Horror Weekend</h4>
+                                    <p class="text-sm text-gray-400">After-dark Loup Garou with enhanced scares (18+)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-yellow-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">26</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Pirate's Cove</h4>
+                                    <p class="text-sm text-gray-400">Special treasure hunt with real actors</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Following Month -->
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 text-yellow-400">September 2023</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-pink-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">2</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">K-Pop Day</h4>
+                                    <p class="text-sm text-gray-400">Dance challenges & Squid Game special edition</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-indigo-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">16</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Fantasy Fair</h4>
+                                    <p class="text-sm text-gray-400">Live-action RPG with extended quests</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-gray-600 rounded-lg p-2 text-center mr-4 min-w-[50px]">
+                                    <div class="font-bold">30</div>
+                                    <div class="text-xs">SAT</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Anniversary Bash</h4>
+                                    <p class="text-sm text-gray-400">All games unlocked, fireworks, and special surprises</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="btn-glow text-white font-bold py-3 px-8 rounded-full text-lg">
+                    View Full Calendar
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Form -->
+    <section class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-gray-800 rounded-xl overflow-hidden glow-box">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-8 lg:p-12 bg-[url('https://images.unsplash.com/photo-1543536448-d209d2d13a1c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center relative">
+                        <div class="absolute inset-0 bg-purple-900 bg-opacity-70"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-center">
+                            <h2 class="text-3xl font-bold heading-font mb-4">Ready for Your Adventure?</h2>
+                            <p class="mb-6">Book your experience now and prepare for an unforgettable journey into the world of movies and imagination.</p>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <div class="bg-yellow-400 text-black p-2 rounded-full mr-4">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Easy Booking</h4>
+                                        <p class="text-sm text-gray-300">Reserve in minutes, cancel anytime</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="bg-yellow-400 text-black p-2 rounded-full mr-4">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">24/7 Support</h4>
+                                        <p class="text-sm text-gray-300">Our team is always here to help</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="bg-yellow-400 text-black p-2 rounded-full mr-4">
+                                        <i class="fas fa-tag"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Best Price Guarantee</h4>
+                                        <p class="text-sm text-gray-300">Found a better deal? We'll match it</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 lg:p-12">
+                        <h3 class="text-2xl font-bold mb-6">Book Your Experience</h3>
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-300 mb-2">Select Activity</label>
+                                <select class="w-full p-3 rounded-lg">
+                                    <option>Hunter Exam</option>
+                                    <option>Loup Garou</option>
+                                    <option>Squid Game</option>
+                                    <option>Expo!</option>
+                                    <option>Treasure Hunt</option>
+                                    <option>Magic Academy</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-300 mb-2">Date</label>
+                                    <input type="date" class="w-full p-3 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 mb-2">Time</label>
+                                    <select class="w-full p-3 rounded-lg">
+                                        <option>10:00 AM</option>
+                                        <option>12:00 PM</option>
+                                        <option>2:00 PM</option>
+                                        <option>4:00 PM</option>
+                                        <option>6:00 PM</option>
+                                        <option>8:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-300 mb-2">Number of Participants</label>
+                                <input type="number" min="1" max="20" class="w-full p-3 rounded-lg" value="2">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-300 mb-2">Special Requests</label>
+                                <textarea class="w-full p-3 rounded-lg" rows="3" placeholder="Accessibility needs, birthday surprises, etc."></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-glow text-white font-bold py-4 rounded-lg text-lg">
+                                Continue to Payment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-black bg-opacity-90 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold heading-font text-white mb-4">
+                        <span class="text-yellow-400">Cine</span>Verse
+                    </h3>
+                    <p class="mb-4">Where movies come to life and adventures begin.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yellow-400 transition">Home</a></li>
+                        <li><a href="#games" class="hover:text-yellow-400 transition">Activities</a></li>
+                        <li><a href="#pricing" class="hover:text-yellow-400 transition">Pricing</a></li>
+                        <li><a href="#events" class="hover:text-yellow-400 transition">Events</a></li>
+                        <li><a href="#contact" class="hover:text-yellow-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">Contact Us</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-yellow-400"></i>
+                            <span>123FantasiaLand EL Achour Alger </span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3 text-yellow-400"></i>
+                            <span>+2130550090933</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-yellow-400"></i>
+                            <span>info@FantasiaLand.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">Newsletter</h4>
+                    <p class="mb-4">Subscribe for exclusive offers and event updates!</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full bg-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <button type="submit" class="bg-yellow-400 text-black px-4 py-2 rounded-r-lg font-bold hover:bg-yellow-300 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p>&copy; 2023 FantasiaLand World. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            // This would toggle a mobile menu in a real implementation
+            alert('Mobile menu would open here in a full implementation');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Booking form would be processed here in a real implementation');
+        });
+    </script>
+</body>
+</html>
